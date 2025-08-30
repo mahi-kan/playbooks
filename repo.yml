@@ -1,0 +1,11 @@
+- name: create_repo
+  hosts: all
+  tasks:
+
+    - name: Add repository
+      ansible.builtin.yum_repository:
+        name: guru
+        description: EPEL YUM repo
+        baseurl: https://download.fedoraproject.org/pub/epel/$releasever/$basearch/
+        enabled: yes
+        gpgcheck: 0

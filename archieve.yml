@@ -1,0 +1,41 @@
+- name: create local directory
+  hosts: localhost
+  tasks:
+
+    - name: create directory
+      ansible.builtin.file:
+        path: /backup
+        state: directory
+        mode: '0755'
+        owner: student
+        group: student
+
+
+- name: create archieve and fetch
+  hosts: all
+  tasks:
+
+    - name: create directory
+      ansible.builtin.file:
+        path: /backup
+        state: directory
+        mode: '0755'
+        owner: student
+        group: student
+
+    - name: compress the directory
+      community.general.archive:
+        path: /etc
+        dest: /backup/config.gz
+        owner: student
+        group: student
+        mode: 0660
+        format: gz
+
+    - name: Retrieves archives from managed nodes
+      fetch:
+        src: /backup/config.gz
+        dest: /backup/`hostname`-configuration.gz
+        owner: student
+        group: student
+        mode: 0660

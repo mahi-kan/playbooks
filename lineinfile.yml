@@ -1,0 +1,16 @@
+- name: editing sshd config
+  hosts: all
+  tasks:
+
+    - name: changing max auth tries
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?\s*MaxAuthTries'
+        line: 'MaxAuthTries 6'
+      notify: Restart ssh
+
+  handlers:
+     - name: Restart ssh
+       service:
+         name: sshd
+         state: restarted

@@ -1,0 +1,29 @@
+- name: useradd using vault with when condition
+  hosts: all
+  
+  vars_files:
+    - vars/users_list.yml
+    - vars/user_password.yml
+      #- secret/vault_key.yml
+  vars:
+    hash: "{{ user_password | password_hash('sha512') }}"
+  tasks:
+
+    - name: creating user
+      user:
+        name: "{{ item.username }}"
+        password: "{{ hash }}"
+        uid: "{{ item.uid }}"
+        group: wheel
+        shell: /bin/bash
+      loop: "{{ users }}"
+      when: ( item.uid < 2001 and inventory_hostname in groups['webserver'] ) 
+
+    - name: set authorised key
+      authorized_key:
+        user: "{{item.username}}"
+        state: present
+        key: "{{lookup('file', '/home/student/.ssh/id_rsa.pub')}}"
+      loop: "{{ users }}"      
+      when: ( item.uid < 2001 and inventory_hostname in groups['webserver'] ) 
+

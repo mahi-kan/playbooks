@@ -1,0 +1,9 @@
+- name: copy the template to managed hosts
+  hosts: all
+  tasks:
+
+    - name: Template a file to /etc/file.conf
+      ansible.builtin.template:
+        src: /home/student/ansible/template.j2
+        dest: /etc/hosts
+

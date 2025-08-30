@@ -1,0 +1,8 @@
+users:
+
+  - username: soorya
+    uid: 2000
+  - username: pappy
+    uid: 3000
+
+...
